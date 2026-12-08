@@ -1,3 +1,4 @@
+
 const express = require('express')
 const cors = require('cors')
 const mysql = require('mysql2')
@@ -17,10 +18,10 @@ db.connect((erro) => {
     }
 })
 
-const mostrarProdutos = (req,res) => {
-    const sql = "SELECT id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque FROM produtos"
+const mostrarProdutos = (req, res) => {
+    const sql = "SELECT id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao FROM produtos"
 
-    db.query(sql,(erro, resultados) => {
+    db.query(sql, (erro, resultados) => {
         if(erro){
             return res.status(500).send("Erro ao consultar o BD")
         }
@@ -29,11 +30,11 @@ const mostrarProdutos = (req,res) => {
 }
 
 const novoProduto = (req, res) => {
-    const {nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque} = req.body
+    const {nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao} = req.body
 
     if(nome && preco !== undefined && preco !== null && preco !== ''){
-        const sql = "INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-        const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque]
+        const sql = "INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao]
 
         db.query(sql, valores, (erro, resultado) => {
             if(erro){
@@ -48,10 +49,10 @@ const novoProduto = (req, res) => {
 
 const atualizarProduto = (req, res) => {
     const {id} = req.params
-    const {nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque} = req.body
+    const {nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao} = req.body
 
-    const sql = "UPDATE produtos SET nome = ?, categoria = ?, descricao = ?, marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lancamento = ?, condicao = ?, destaque = ? WHERE id = ?"
-    const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, id]
+    const sql = "UPDATE produtos SET nome = ?, categoria = ?, descricao = ?, marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lancamento = ?, condicao = ? WHERE id = ?"
+    const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, id]
 
     db.query(sql, valores, (erro, resultado) => {
         if(erro){
@@ -68,7 +69,7 @@ const deletarProduto = (req, res) => {
     const {id} = req.params
     const sql = "DELETE FROM produtos WHERE id = ?"
 
-    db.query(sql,[id],(erro, resultado) => {
+    db.query(sql, [id], (erro, resultado) => {
         if(erro){
             return res.status(500).send("Erro ao deletar o produto")
         }
@@ -92,10 +93,10 @@ app.post("/cadastrar", novoProduto)
 app.put("/atualizar/:id", atualizarProduto)
 app.delete("/deletar/:id", deletarProduto)
 
-app.listen(porta, () => {
-    console.log(`Servidor rodando (felicidades) porta ${porta}`)
+app.get("/teste", (req, res) => {
+    res.send("Servidor funcionando!")
 })
 
-app.get("/teste", (req, res) => {
-    res.send("Servidor funcionando!");
+app.listen(porta, () => {
+    console.log(`Servidor rodando na porta ${porta}`)
 })
