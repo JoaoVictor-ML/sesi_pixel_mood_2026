@@ -1,0 +1,498 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #e8e5f5;
+    color: #17152f;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+    background-color: #10152f;
+    color: #f7d9f0;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid #ed3b9b;
+}
+
+.logo h1 {
+    color: #ff71bd;
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #8de9f2;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #f7d9f0;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ff71bd;
+}
+
+.banner {
+    background: linear-gradient(120deg, #10152f, #29205c, #7d286e);
+    color: #f8eafa;
+    padding: 45px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.texto-banner {
+    max-width: 550px;
+}
+
+.subtitulo {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #72e6ef;
+}
+
+.texto-banner h2 {
+    font-size: 43px;
+    font-weight: normal;
+    margin: 15px 0;
+    color: #ff8bc9;
+}
+
+.texto-banner p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.botao {
+    display: inline-block;
+    background-color: #f23b9b;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border: 1px solid #ff9bd2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao:hover {
+    background-color: #13c9df;
+    color: #10152f;
+}
+
+.imagem-banner img {
+    width: 300px;
+    height: 210px;
+    object-fit: cover;
+    padding: 7px;
+    background-color: #f9d9ee;
+    border: 2px solid #ed3b9b;
+    outline: 1px solid #62dce9;
+    box-shadow: 3px 4px 12px #090d24;
+}
+
+.categorias,
+.produtos {
+    padding: 45px 8%;
+}
+
+.titulo-secao {
+    text-align: center;
+    font-size: 30px;
+    font-weight: normal;
+    color: #27204f;
+}
+
+.descricao-secao {
+    text-align: center;
+    margin: 10px 0 30px;
+    color: #76517f;
+}
+
+.lista-categorias {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.categoria {
+    background-color: #f8eafa;
+    border: 1px solid #d66ab2;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #27204f;
+    transition: 0.2s;
+}
+
+.categoria:hover {
+    transform: translateY(-4px);
+    background-color: #d9f8fb;
+    border-color: #13c9df;
+}
+
+.categoria img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+}
+
+.categoria h3 {
+    font-size: 19px;
+    font-weight: normal;
+    padding: 12px 0 5px;
+}
+
+.produtos {
+    background-color: #d5d8f0;
+}
+
+.lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card-produto {
+    background-color: #f8eafa;
+    border: 1px solid #d66ab2;
+    padding: 12px;
+    transition: 0.2s;
+}
+
+.card-produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 12px rgba(65, 25, 90, 0.2);
+}
+
+.card-produto img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.info-produto {
+    padding: 14px 5px;
+}
+
+.info-produto h3 {
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.info-produto p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.preco-produto {
+    color: #c02683;
+    font-size: 20px !important;
+    font-weight: bold;
+}
+
+.destaque {
+    display: inline-block;
+    background-color: #27204f;
+    color: #8de9f2;
+    padding: 5px 9px;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.carregando {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+}
+
+.sobre {
+    padding: 45px 10%;
+    text-align: center;
+    background-color: #f0dff2;
+}
+
+.sobre p {
+    max-width: 750px;
+    margin: 20px auto 0;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.admin-produtos {
+    padding: 45px 7%;
+    min-height: 400px;
+    background-color: #e8e5f5;
+}
+
+.admin-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-controles input {
+    width: 500px;
+    padding: 13px;
+    border: 1px solid #b66aa7;
+    background-color: #f8eafa;
+    color: #17152f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    outline: none;
+}
+
+.admin-controles input:focus {
+    border-color: #13c9df;
+    box-shadow: 0 0 5px #13c9df;
+}
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #f8eafa;
+    border: 1px solid #d66ab2;
+    box-shadow: 0 4px 12px rgba(39, 32, 79, 0.12);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background-color: #10152f;
+    color: #ff8bc9;
+}
+
+th {
+    padding: 16px 12px;
+    font-size: 14px;
+    font-weight: normal;
+    text-align: left;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #dec2dc;
+    font-size: 14px;
+    text-align: left;
+}
+
+tbody tr:hover {
+    background-color: #e5f7fa;
+}
+
+td img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border: 1px solid #d66ab2;
+}
+
+.botao-editar,
+.botao-excluir {
+    padding: 7px 11px;
+    margin: 3px;
+    border: none;
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    transition: 0.2s;
+}
+
+.botao-editar {
+    background-color: #29205c;
+    color: #8de9f2;
+}
+
+.botao-editar:hover {
+    background-color: #13c9df;
+    color: #10152f;
+}
+
+.botao-excluir {
+    background-color: #c02683;
+    color: white;
+}
+
+.botao-excluir:hover {
+    background-color: #8d155e;
+}
+
+
+dialog {
+    width: 600px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: 2px solid #ed3b9b;
+    background-color: #f8eafa;
+    color: #17152f;
+    box-shadow: 0 5px 25px rgba(9, 13, 36, 0.4);
+}
+
+dialog::backdrop {
+    background-color: rgba(16, 21, 47, 0.8);
+}
+
+.modal-conteudo {
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ed3b9b;
+}
+
+.modal-cabecalho h2 {
+    color: #27204f;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.fechar-modal {
+    background: none;
+    border: none;
+    color: #c02683;
+    font-size: 25px;
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.fechar-modal:hover {
+    color: #13aabe;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.campo label {
+    font-size: 14px;
+    color: #27204f;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d66ab2;
+    background-color: #ffffff;
+    color: #17152f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #13c9df;
+    box-shadow: 0 0 5px #13c9df;
+}
+
+.campo textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+.campo-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.opcoes {
+    display: flex;
+    gap: 20px;
+}
+
+.opcoes label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.campo input[type="checkbox"],
+.campo input[type="radio"] {
+    width: auto;
+    accent-color: #ed3b9b;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #d66ab2;
+}
+
+.botao-cancelar {
+    padding: 12px 20px;
+    background-color: #29205c;
+    color: #ffffff;
+    border: 1px solid #29205c;
+    font-family: Georgia, "Times New Roman", serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-cancelar:hover {
+    background-color: #13c9df;
+    color: #10152f;
+}
+
+footer {
+    background-color: #10152f;
+    color: #f7d9f0;
+    text-align: center;
+    padding: 25px;
+    border-top: 4px solid #ed3b9b;
+}
+
+footer h2 {
+    color: #ff71bd;
+    font-weight: normal;
+    margin-bottom: 8px;
+}

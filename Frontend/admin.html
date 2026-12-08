@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Pixel Mood</h1>
+            <span>UNIVERSO GEEK</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Página inicial</a>
+            <a href="admin.html">Administração</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="banner">
+            <div class="texto-banner">
+                <span class="subtitulo">ÁREA RESTRITA</span>
+
+                <h2>Painel administrativo</h2>
+
+                <p>
+                    Gerencie os produtos da Pixel Mood em um só lugar.
+                    Cadastre novos itens, atualize informações e
+                    acompanhe a disponibilidade do estoque.
+                </p>
+
+                <a href="index.html" class="botao">
+                    Visualizar loja
+                </a>
+            </div>
+        </section>
+
+        <section class="admin-produtos">
+
+            <h2 class="titulo-secao">Gerenciamento de produtos</h2>
+
+            <p class="descricao-secao">
+                Consulte, pesquise e gerencie os produtos cadastrados.
+            </p>
+
+            <div class="admin-controles">
+
+                <input type="text" id="pesquisa" placeholder="Pesquisar produto pelo nome...">
+
+                <button type="button" class="botao" id="btnNovoProduto">
+                    + Novo produto
+                </button>
+
+            </div>
+
+            <div id="mensagem" class="mensagem"></div>
+
+            <div class="tabela-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagem</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Marca</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaProdutos">
+                        <tr>
+                            <td colspan="8">
+                                Carregando produtos...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog id="modalProduto">
+
+        <div class="modal-conteudo">
+
+            <div class="modal-cabecalho">
+                <h2 id="tituloModal">Cadastrar produto</h2>
+
+                <button type="button" id="btnFecharModal" class="fechar-modal">
+                    Fechar
+                </button>
+            </div>
+
+            <form id="formProduto">
+
+                <input type="hidden" id="produtoId">
+
+                <div class="campo">
+                    <label for="nome">Nome do produto</label>
+                    <input type="text" id="nome" placeholder="Ex: Action Figure Batman" required>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Colecionáveis">Colecionáveis</option>
+                        <option value="Games">Games</option>
+                        <option value="Periféricos">Periféricos</option>
+                        <option value="Mangás e HQs">Mangás e HQs</option>
+                        <option value="Roupas">Roupas</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" placeholder="Descreva as características do produto..." required></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="marca">Marca</label>
+                    <input type="text" id="marca" placeholder="Nome da marca" required>
+                </div>
+
+                <div class="campo-duplo">
+
+                    <div class="campo">
+                        <label for="preco">Preço (R$)</label>
+                        <input type="number" id="preco" placeholder="0.00" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="quantidade">Quantidade</label>
+                        <input type="number" id="quantidade" placeholder="0" min="0" step="1" required>
+                    </div>
+
+                </div>
+
+                <div class="campo">
+                    <label for="imagem">URL da imagem</label>
+                    <input type="url" id="imagem" placeholder="https://..." required>
+                </div>
+
+                <div class="campo">
+                    <label for="dataLancamento">Data de lançamento</label>
+                    <input type="date" id="dataLancamento">
+                </div>
+
+                <div class="campo">
+
+                    <label>Condição do produto</label>
+
+                    <div class="opcoes">
+                        <label>
+                            <input type="radio" name="condicao" value="Novo" required>
+                            Novo
+                        </label>
+
+                        <label>
+                            <input type="radio" name="condicao" value="Usado">
+                            Usado
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="modal-botoes">
+
+                    <button type="button" id="btnCancelar" class="botao-cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="botao">
+                        Salvar produto
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
